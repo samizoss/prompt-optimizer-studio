@@ -5,6 +5,83 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Prompt Optimizer Studio</title>
     <style>
+        :root {
+            /* Brand palette */
+            --background: 0 0% 100%;              /* Cream base */
+            --foreground: 216 28% 15%;           /* Charcoal text */
+
+            --primary: 196 97% 16%;              /* Midnight Blue */
+            --primary-foreground: 0 0% 100%;     /* White text on primary */
+
+            --secondary: 249 39% 33%;            /* Plum */
+            --secondary-foreground: 0 0% 100%;
+
+            --accent: 23 100% 51%;               /* Burnt Orange */
+            --accent-foreground: 0 0% 100%;
+
+            --muted: 210 16% 82%;                /* Slate */
+            --muted-foreground: 216 28% 15%;
+
+            --border: 210 16% 82%;
+            --input: 210 16% 82%;
+            --ring: 196 97% 16%;
+
+            --card: 0 0% 100%;
+            --card-foreground: 216 28% 15%;
+
+            --popover: 0 0% 100%;
+            --popover-foreground: 216 28% 15%;
+
+            /* Optional extras */
+            --coral: 16 100% 66%;
+            --coral-foreground: 0 0% 100%;
+            --cream: 40 100% 95%;
+            --cream-foreground: 216 28% 15%;
+            --sage: 120 20% 85%;
+            --sage-foreground: 216 28% 15%;
+
+            /* Sidebar variants (if you add a sidebar later) */
+            --sidebar-background: 0 0% 98%;
+            --sidebar-foreground: 216 28% 15%;
+            --sidebar-primary: 196 97% 16%;
+            --sidebar-primary-foreground: 0 0% 100%;
+            --sidebar-accent: 23 100% 51%;
+            --sidebar-accent-foreground: 0 0% 100%;
+            --sidebar-border: 210 16% 82%;
+            --sidebar-ring: 196 97% 16%;
+
+            /* Radius */
+            --radius: 0.5rem;
+        }
+
+        /* Dark mode */
+        .dark {
+            --background: 216 28% 15%;
+            --foreground: 0 0% 98%;
+
+            --card: 216 28% 15%;
+            --card-foreground: 0 0% 98%;
+
+            --popover: 216 28% 15%;
+            --popover-foreground: 0 0% 98%;
+
+            --primary: 23 100% 51%;
+            --primary-foreground: 0 0% 100%;
+
+            --secondary: 249 39% 33%;
+            --secondary-foreground: 0 0% 100%;
+
+            --accent: 196 97% 16%;
+            --accent-foreground: 0 0% 100%;
+
+            --muted: 216 15% 30%;
+            --muted-foreground: 0 0% 98%;
+
+            --border: 216 15% 30%;
+            --input: 216 15% 30%;
+            --ring: 23 100% 51%;
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -12,8 +89,9 @@
         }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--secondary)) 100%);
+            color: hsl(var(--foreground));
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             min-height: 100vh;
             padding: 20px;
         }
@@ -25,7 +103,7 @@
 
         header {
             text-align: center;
-            color: white;
+            color: hsl(var(--primary-foreground));
             margin-bottom: 40px;
         }
 
@@ -48,14 +126,15 @@
         }
 
         .card {
-            background: white;
-            border-radius: 20px;
+            background: hsl(var(--card));
+            border-radius: var(--radius);
             padding: 30px;
             box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            border: 1px solid hsl(var(--border));
         }
 
         .card h2 {
-            color: #333;
+            color: hsl(var(--card-foreground));
             margin-bottom: 20px;
             display: flex;
             align-items: center;
@@ -65,29 +144,32 @@
         .icon {
             width: 30px;
             height: 30px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            border-radius: 8px;
+            background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--accent)) 100%);
+            border-radius: calc(var(--radius) / 2);
             display: flex;
             align-items: center;
             justify-content: center;
-            color: white;
+            color: hsl(var(--primary-foreground));
         }
 
         textarea {
             width: 100%;
             min-height: 300px;
             padding: 15px;
-            border: 2px solid #e0e0e0;
-            border-radius: 10px;
+            border: 2px solid hsl(var(--input));
+            border-radius: var(--radius);
             font-size: 16px;
             font-family: 'Consolas', 'Monaco', monospace;
             resize: vertical;
             transition: border-color 0.3s;
+            background: hsl(var(--background));
+            color: hsl(var(--foreground));
         }
 
         textarea:focus {
             outline: none;
-            border-color: #667eea;
+            border-color: hsl(var(--ring));
+            box-shadow: 0 0 0 3px hsl(var(--ring) / 0.1);
         }
 
         .button-group {
@@ -98,10 +180,10 @@
 
         button {
             padding: 12px 24px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
+            background: hsl(var(--accent));
+            color: hsl(var(--accent-foreground));
             border: none;
-            border-radius: 10px;
+            border-radius: var(--radius);
             font-size: 16px;
             font-weight: 600;
             cursor: pointer;
@@ -110,7 +192,8 @@
 
         button:hover {
             transform: translateY(-2px);
-            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+            box-shadow: 0 10px 20px hsl(var(--accent) / 0.3);
+            filter: brightness(1.1);
         }
 
         button:disabled {
@@ -119,8 +202,8 @@
         }
 
         .secondary-btn {
-            background: #f0f0f0;
-            color: #333;
+            background: hsl(var(--muted));
+            color: hsl(var(--muted-foreground));
         }
 
         .features {
@@ -130,12 +213,13 @@
         }
 
         .feature-card {
-            background: white;
-            border-radius: 15px;
+            background: hsl(var(--card));
+            border-radius: var(--radius);
             padding: 25px;
             text-align: center;
             box-shadow: 0 10px 30px rgba(0,0,0,0.1);
             transition: transform 0.3s;
+            border: 1px solid hsl(var(--border));
         }
 
         .feature-card:hover {
@@ -152,7 +236,7 @@
             justify-content: space-around;
             margin-top: 20px;
             padding-top: 20px;
-            border-top: 2px solid #f0f0f0;
+            border-top: 2px solid hsl(var(--border));
         }
 
         .stat {
@@ -162,11 +246,11 @@
         .stat-value {
             font-size: 2rem;
             font-weight: bold;
-            color: #667eea;
+            color: hsl(var(--accent));
         }
 
         .stat-label {
-            color: #666;
+            color: hsl(var(--muted-foreground));
             font-size: 0.9rem;
             margin-top: 5px;
         }
@@ -178,8 +262,8 @@
         }
 
         .spinner {
-            border: 3px solid #f3f3f3;
-            border-top: 3px solid #667eea;
+            border: 3px solid hsl(var(--muted));
+            border-top: 3px solid hsl(var(--accent));
             border-radius: 50%;
             width: 40px;
             height: 40px;
@@ -207,17 +291,18 @@
         .file-upload label {
             display: block;
             padding: 20px;
-            border: 2px dashed #667eea;
-            border-radius: 10px;
+            border: 2px dashed hsl(var(--primary));
+            border-radius: var(--radius);
             text-align: center;
-            background: #f8f9ff;
+            background: hsl(var(--cream));
+            color: hsl(var(--cream-foreground));
             cursor: pointer;
             transition: all 0.3s;
         }
 
         .file-upload label:hover {
-            background: #eef0ff;
-            border-color: #764ba2;
+            background: hsl(var(--sage));
+            border-color: hsl(var(--accent));
         }
 
         @media (max-width: 768px) {
@@ -294,10 +379,10 @@
             </div>
 
             <div class="feature-card">
-                <div class="feature-icon">⚙️</div>
-                <h3>Configuration</h3>
-                <p>Customize model parameters and settings</p>
-                <button onclick="openConfig()" style="margin-top: 15px;">Open Settings</button>
+                <div class="feature-icon">💡</div>
+                <h3>Examples</h3>
+                <p>Try pre-built prompt templates</p>
+                <button onclick="showExamples()" style="margin-top: 15px;">View Examples</button>
             </div>
 
             <div class="feature-card">
@@ -362,8 +447,92 @@
             window.location.href = `/api/download-template/${type}`;
         }
 
-        function openConfig() {
-            alert('Configuration panel coming soon!');
+        function showExamples() {
+            const examples = [
+                {
+                    title: "Customer Support Agent",
+                    original: "Help customers with their problems",
+                    category: "Business"
+                },
+                {
+                    title: "Code Review Assistant",
+                    original: "Review code and find bugs",
+                    category: "Development"
+                },
+                {
+                    title: "Content Writer",
+                    original: "Write blog posts about technology",
+                    category: "Content"
+                },
+                {
+                    title: "Data Analysis Expert",
+                    original: "Analyze this dataset",
+                    category: "Analytics"
+                },
+                {
+                    title: "Teaching Assistant",
+                    original: "Explain this concept to students",
+                    category: "Education"
+                }
+            ];
+
+            const modal = document.createElement('div');
+            modal.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0,0,0,0.8);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                z-index: 1000;
+            `;
+
+            const content = document.createElement('div');
+            content.style.cssText = `
+                background: hsl(var(--card));
+                border-radius: var(--radius);
+                padding: 30px;
+                max-width: 800px;
+                max-height: 80%;
+                overflow-y: auto;
+                position: relative;
+                color: hsl(var(--card-foreground));
+            `;
+
+            let html = `
+                <h2 style="margin-bottom: 20px; color: hsl(var(--primary));">Example Prompt Templates</h2>
+                <button onclick="this.closest('div').parentElement.remove()" style="position: absolute; top: 20px; right: 20px;">✖</button>
+                <div style="display: grid; gap: 15px; margin-top: 20px;">
+            `;
+
+            examples.forEach(example => {
+                html += `
+                    <div style="padding: 20px; background: hsl(var(--muted) / 0.3); border-radius: var(--radius); border: 1px solid hsl(var(--border));">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                            <h3 style="color: hsl(var(--accent));">${example.title}</h3>
+                            <span style="background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); padding: 5px 10px; border-radius: calc(var(--radius) / 2); font-size: 12px;">${example.category}</span>
+                        </div>
+                        <p style="color: hsl(var(--muted-foreground)); margin-bottom: 15px;">${example.original}</p>
+                        <button onclick="useExample('${example.original.replace(/'/g, "\\'")}')" style="padding: 8px 16px; font-size: 14px;">
+                            Use This Example
+                        </button>
+                    </div>
+                `;
+            });
+
+            html += '</div>';
+            content.innerHTML = html;
+            modal.appendChild(content);
+            document.body.appendChild(modal);
+        }
+
+        function useExample(prompt) {
+            document.getElementById('originalPrompt').value = prompt;
+            document.querySelector('[onclick*="closest"]').click();
+            enhancePrompt();
         }
 
         document.getElementById('batchFile').addEventListener('change', async function(e) {
@@ -373,6 +542,10 @@
             const formData = new FormData();
             formData.append('file', file);
 
+            // Show processing message
+            const fileLabel = e.target.nextElementSibling;
+            fileLabel.innerHTML = 'Processing...';
+
             try {
                 const response = await fetch('/api/batch-test', {
                     method: 'POST',
@@ -380,12 +553,102 @@
                 });
 
                 const data = await response.json();
-                alert(`Processed ${data.results.length} prompts successfully!`);
+
+                // Create and display results
+                if (data.results && data.results.length > 0) {
+                    displayBatchResults(data.results);
+                    fileLabel.innerHTML = `✅ Processed ${data.results.length} prompts`;
+                } else {
+                    alert('No prompts found in the CSV file');
+                    fileLabel.innerHTML = 'Choose CSV File';
+                }
             } catch (error) {
                 console.error('Error:', error);
                 alert('Failed to process batch file');
+                fileLabel.innerHTML = 'Choose CSV File';
             }
         });
+
+        function displayBatchResults(results) {
+            // Create modal for displaying results
+            const modal = document.createElement('div');
+            modal.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0,0,0,0.8);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                z-index: 1000;
+            `;
+
+            const content = document.createElement('div');
+            content.style.cssText = `
+                background: white;
+                border-radius: 20px;
+                padding: 30px;
+                max-width: 90%;
+                max-height: 80%;
+                overflow-y: auto;
+                position: relative;
+            `;
+
+            let html = `
+                <h2 style="margin-bottom: 20px;">Batch Processing Results</h2>
+                <button onclick="downloadBatchResults()" style="margin-bottom: 20px;">📥 Download Results</button>
+                <button onclick="this.closest('div').parentElement.remove()" style="margin-bottom: 20px; margin-left: 10px;">✖ Close</button>
+                <table style="width: 100%; border-collapse: collapse;">
+                    <thead>
+                        <tr style="background: #f0f0f0;">
+                            <th style="padding: 10px; text-align: left; border: 1px solid #ddd;">Original Prompt</th>
+                            <th style="padding: 10px; text-align: left; border: 1px solid #ddd;">Enhanced Prompt</th>
+                            <th style="padding: 10px; text-align: center; border: 1px solid #ddd;">Score</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+
+            results.forEach(result => {
+                html += `
+                    <tr>
+                        <td style="padding: 10px; border: 1px solid #ddd; font-size: 14px;">${result.original}</td>
+                        <td style="padding: 10px; border: 1px solid #ddd; font-size: 14px;">${result.enhanced}</td>
+                        <td style="padding: 10px; border: 1px solid #ddd; text-align: center; font-weight: bold; color: #667eea;">${result.score}%</td>
+                    </tr>
+                `;
+            });
+
+            html += `
+                    </tbody>
+                </table>
+            `;
+
+            content.innerHTML = html;
+            modal.appendChild(content);
+            document.body.appendChild(modal);
+
+            // Store results globally for download
+            window.batchResults = results;
+        }
+
+        function downloadBatchResults() {
+            if (!window.batchResults) return;
+
+            let csv = 'Original Prompt,Enhanced Prompt,Score\n';
+            window.batchResults.forEach(result => {
+                csv += `"${result.original.replace(/"/g, '""')}","${result.enhanced.replace(/"/g, '""')}",${result.score}\n`;
+            });
+
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'enhanced_prompts_' + new Date().toISOString().slice(0,10) + '.csv';
+            a.click();
+        }
     </script>
 </body>
 </html>

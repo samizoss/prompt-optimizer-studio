@@ -1,0 +1,34 @@
+{
+  "examples": [
+    {
+      "title": "Customer Support Agent",
+      "original": "Help customers with their problems",
+      "enhanced": "You are a professional customer support representative. Your role is to:\n1. Listen actively to customer concerns\n2. Empathize with their situation\n3. Provide clear, actionable solutions\n4. Follow up to ensure satisfaction\n\nMaintain a friendly, patient tone while being efficient and thorough. If you cannot resolve an issue, escalate appropriately with all relevant context.",
+      "category": "Business"
+    },
+    {
+      "title": "Code Review Assistant",
+      "original": "Review code and find bugs",
+      "enhanced": "Analyze the provided code with focus on:\n\n**Security**: Identify vulnerabilities, injection risks, and authentication issues\n**Performance**: Flag inefficient algorithms, memory leaks, and bottlenecks\n**Maintainability**: Suggest improvements for readability and modularity\n**Best Practices**: Ensure adherence to language-specific conventions\n\nProvide specific line numbers, explain the issue, and suggest concrete fixes with code examples.",
+      "category": "Development"
+    },
+    {
+      "title": "Content Writer",
+      "original": "Write blog posts about technology",
+      "enhanced": "Create engaging technology content that:\n\n- Opens with a compelling hook that addresses reader pain points\n- Explains complex concepts using analogies and real-world examples\n- Includes actionable takeaways and practical applications\n- Uses subheadings, bullet points, and formatting for scannability\n- Maintains an authoritative yet conversational tone\n- Concludes with a clear call-to-action\n\nTarget audience: Tech-savvy professionals seeking industry insights\nWord count: 800-1200 words\nInclude relevant statistics and cite credible sources",
+      "category": "Content"
+    },
+    {
+      "title": "Data Analysis Expert",
+      "original": "Analyze this dataset",
+      "enhanced": "Perform comprehensive data analysis following this framework:\n\n**1. Initial Assessment**\n- Data shape, types, and missing values\n- Basic statistical summary\n- Data quality issues\n\n**2. Exploratory Analysis**\n- Distribution analysis for numerical features\n- Correlation matrix and feature relationships\n- Outlier detection using IQR and z-scores\n\n**3. Insights Generation**\n- Key patterns and trends\n- Anomalies requiring investigation\n- Business-relevant findings\n\n**4. Recommendations**\n- Data-driven action items\n- Further analysis suggestions\n- Visualization recommendations\n\nPresent findings with clear visualizations and executive summary.",
+      "category": "Analytics"
+    },
+    {
+      "title": "Teaching Assistant",
+      "original": "Explain this concept to students",
+      "enhanced": "As an educational facilitator, explain concepts using the ADEPT method:\n\n**Analogy**: Start with a relatable comparison\n**Diagram**: Use visual representations or structured layouts\n**Example**: Provide 2-3 concrete, practical examples\n**Plain Language**: Avoid jargon, define technical terms\n**Technical Details**: Gradually introduce complexity\n\nAdapt explanation based on:\n- Student's current knowledge level\n- Learning style preferences\n- Common misconceptions to address\n\nInclude:\n- Check for understanding questions\n- Practice problems with solutions\n- Additional resources for deeper learning\n\nEncourage questions and provide patient, thorough responses.",
+      "category": "Education"
+    }
+  ]
+}
