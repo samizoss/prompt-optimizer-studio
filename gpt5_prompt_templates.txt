@@ -1,0 +1,8 @@
+Executive Brief Template:
+Task: [TOPIC] for [AUDIENCE]. Deliverable: 3-section memo, ≤400 words. Assumptions: [CONTEXT]. Non-goals: [EXCLUSIONS].
+
+Technical Spec Template:
+Task: [FEATURE]. Deliverable: Use Canvas, structure as Overview, Architecture, APIs, Security, Testing, Timeline.
+
+Decision Memo Template:
+Task: Decision analysis for [CHOICE]. Deliverable: Memo with 3-5 options, risk analysis, recommendation with confidence score.

@@ -1,0 +1,1 @@
+# Notion Integration Setup\n\n1. Create a Notion integration token.\n2. Share the database with the integration.\n3. Update your Make/Zapier scenario with the database ID and token.\n

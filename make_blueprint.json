@@ -1,0 +1,8 @@
+{
+  "name": "Prompt Optimizer Flow",
+  "steps": [
+    {"id": 1, "type": "Webhook", "description": "Receive raw prompt"},
+    {"id": 2, "type": "ChatGPT", "description": "Enhance prompt using enhancer_system_prompt.json"},
+    {"id": 3, "type": "Notion", "description": "Store optimized prompt in database"}
+  ]
+}

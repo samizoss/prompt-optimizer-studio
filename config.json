@@ -1,0 +1,6 @@
+{
+  "model": "gpt-5",
+  "max_tokens": 1500,
+  "temperature": 0.3,
+  "output_format": "json"
+}

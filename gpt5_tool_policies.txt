@@ -1,0 +1,4 @@
+Research Mode: Browse ON (2 sources), Python OFF, Canvas OFF.
+Development Mode: Python ON, Browse OFF, Canvas ON.
+Document Mode: Canvas ON, Browse ON, Python OFF.
+Quick Analysis Mode: All tools OFF, ≤200 words.
