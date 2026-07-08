@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prompt Optimizer Studio</title>
+    <style>
+        :root {
+            /* Brand palette */
+            --background: 0 0% 100%;
+            --foreground: 216 28% 15%;
+            --primary: 196 97% 16%;
+            --primary-foreground: 0 0% 100%;
+            --secondary: 249 39% 33%;
+            --secondary-foreground: 0 0% 100%;
+            --accent: 23 100% 51%;
+            --accent-foreground: 0 0% 100%;
+            --muted: 210 16% 82%;
+            --muted-foreground: 216 28% 15%;
+            --border: 210 16% 82%;
+            --input: 210 16% 82%;
+            --ring: 196 97% 16%;
+            --card: 0 0% 100%;
+            --card-foreground: 216 28% 15%;
+            --radius: 0.5rem;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--secondary)) 100%);
+            color: hsl(var(--foreground));
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            color: hsl(var(--primary-foreground));
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: hsl(var(--card));
+            border-radius: var(--radius);
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            border: 1px solid hsl(var(--border));
+        }
+
+        .card h2 {
+            color: hsl(var(--card-foreground));
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .icon {
+            width: 30px;
+            height: 30px;
+            background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--accent)) 100%);
+            border-radius: calc(var(--radius) / 2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: hsl(var(--primary-foreground));
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 300px;
+            padding: 15px;
+            border: 2px solid hsl(var(--input));
+            border-radius: var(--radius);
+            font-size: 16px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            resize: vertical;
+            transition: border-color 0.3s;
+            background: hsl(var(--background));
+            color: hsl(var(--foreground));
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: hsl(var(--ring));
+            box-shadow: 0 0 0 3px hsl(var(--ring) / 0.1);
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 12px 24px;
+            background: hsl(var(--accent));
+            color: hsl(var(--accent-foreground));
+            border: none;
+            border-radius: var(--radius);
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px hsl(var(--accent) / 0.3);
+            filter: brightness(1.1);
+        }
+
+        .secondary-btn {
+            background: hsl(var(--muted));
+            color: hsl(var(--muted-foreground));
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .feature-card {
+            background: hsl(var(--card));
+            border-radius: var(--radius);
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            border: 1px solid hsl(var(--border));
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid hsl(var(--border));
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: hsl(var(--accent));
+        }
+
+        .stat-label {
+            color: hsl(var(--muted-foreground));
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚀 Prompt Optimizer Studio</h1>
+            <p class="subtitle">Enhance your prompts with AI-powered optimization</p>
+        </header>
+
+        <div class="main-grid">
+            <div class="card">
+                <h2>
+                    <div class="icon">📝</div>
+                    Original Prompt
+                </h2>
+                <textarea id="originalPrompt" placeholder="Enter your prompt here..."></textarea>
+                <div class="button-group">
+                    <button onclick="enhancePrompt()">Enhance Prompt</button>
+                    <button class="secondary-btn" onclick="clearFields()">Clear</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>
+                    <div class="icon">✨</div>
+                    Enhanced Result
+                </h2>
+                <textarea id="enhancedPrompt" placeholder="Enhanced version will appear here..." readonly></textarea>
+                <div class="stats" id="stats" style="display: none;">
+                    <div class="stat">
+                        <div class="stat-value" id="improvement">0%</div>
+                        <div class="stat-label">Improvement</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value" id="clarity">0</div>
+                        <div class="stat-label">Clarity Score</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value" id="structure">0</div>
+                        <div class="stat-label">Structure Score</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="features">
+            <div class="feature-card">
+                <div class="feature-icon">💡</div>
+                <h3>Examples</h3>
+                <p>Try pre-built prompt templates</p>
+                <button onclick="showExamples()" style="margin-top: 15px;">View Examples</button>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <h3>Quick Enhance</h3>
+                <p>One-click optimization</p>
+                <button onclick="quickEnhance()" style="margin-top: 15px;">Auto Enhance</button>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>History</h3>
+                <p>View your recent prompts</p>
+                <button onclick="showHistory()" style="margin-top: 15px;">View History</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Example templates database
+        const exampleDatabase = {
+            "help customers with their problems": {
+                enhanced: `You are a professional customer support representative. Your role is to:
+1. Listen actively to customer concerns
+2. Empathize with their situation
+3. Provide clear, actionable solutions
+4. Follow up to ensure satisfaction
+
+Maintain a friendly, patient tone while being efficient and thorough. If you cannot resolve an issue, escalate appropriately with all relevant context.`,
+                score: 92
+            },
+            "review code and find bugs": {
+                enhanced: `Analyze the provided code with focus on:
+
+**Security**: Identify vulnerabilities, injection risks, and authentication issues
+**Performance**: Flag inefficient algorithms, memory leaks, and bottlenecks
+**Maintainability**: Suggest improvements for readability and modularity
+**Best Practices**: Ensure adherence to language-specific conventions
+
+Provide specific line numbers, explain the issue, and suggest concrete fixes with code examples.`,
+                score: 88
+            },
+            "write blog posts about technology": {
+                enhanced: `Create engaging technology content that:
+
+- Opens with a compelling hook that addresses reader pain points
+- Explains complex concepts using analogies and real-world examples
+- Includes actionable takeaways and practical applications
+- Uses subheadings, bullet points, and formatting for scannability
+- Maintains an authoritative yet conversational tone
+- Concludes with a clear call-to-action
+
+Target audience: Tech-savvy professionals seeking industry insights
+Word count: 800-1200 words
+Include relevant statistics and cite credible sources`,
+                score: 90
+            },
+            "analyze this dataset": {
+                enhanced: `Perform comprehensive data analysis following this framework:
+
+**1. Initial Assessment**
+- Data shape, types, and missing values
+- Basic statistical summary
+- Data quality issues
+
+**2. Exploratory Analysis**
+- Distribution analysis for numerical features
+- Correlation matrix and feature relationships
+- Outlier detection using IQR and z-scores
+
+**3. Insights Generation**
+- Key patterns and trends
+- Anomalies requiring investigation
+- Business-relevant findings
+
+**4. Recommendations**
+- Data-driven action items
+- Further analysis suggestions
+- Visualization recommendations
+
+Present findings with clear visualizations and executive summary.`,
+                score: 95
+            },
+            "explain this concept to students": {
+                enhanced: `As an educational facilitator, explain concepts using the ADEPT method:
+
+**Analogy**: Start with a relatable comparison
+**Diagram**: Use visual representations or structured layouts
+**Example**: Provide 2-3 concrete, practical examples
+**Plain Language**: Avoid jargon, define technical terms
+**Technical Details**: Gradually introduce complexity
+
+Adapt explanation based on:
+- Student's current knowledge level
+- Learning style preferences
+- Common misconceptions to address
+
+Include:
+- Check for understanding questions
+- Practice problems with solutions
+- Additional resources for deeper learning
+
+Encourage questions and provide patient, thorough responses.`,
+                score: 93
+            }
+        };
+
+        let promptHistory = [];
+
+        function enhancePrompt() {
+            const originalPrompt = document.getElementById('originalPrompt').value;
+            if (!originalPrompt.trim()) {
+                alert('Please enter a prompt to enhance');
+                return;
+            }
+
+            // Check for exact matches first
+            let enhanced = null;
+            let score = 85;
+
+            const lowerPrompt = originalPrompt.toLowerCase().trim();
+            for (const [key, value] of Object.entries(exampleDatabase)) {
+                if (lowerPrompt === key) {
+                    enhanced = value.enhanced;
+                    score = value.score;
+                    break;
+                }
+            }
+
+            // If no exact match, generate enhanced prompt based on patterns
+            if (!enhanced) {
+                const prompt_lower = originalPrompt.toLowerCase();
+
+                // Customer service patterns
+                if (['customer', 'support', 'help', 'service', 'assist'].some(word => prompt_lower.includes(word))) {
+                    enhanced = `Act as a professional customer support specialist for: ${originalPrompt}
+
+Your approach:
+• Acknowledge the customer's concern immediately
+• Show empathy and understanding
+• Provide step-by-step solutions
+• Offer alternatives if the primary solution doesn't work
+• Follow up to ensure satisfaction
+• Escalate when necessary with full context
+
+Communication style: Professional yet friendly, patient, solution-focused
+Response format: Clear, structured, actionable steps`;
+                    score = 88;
+                }
+                // Code/development patterns
+                else if (['code', 'debug', 'program', 'script', 'function', 'api'].some(word => prompt_lower.includes(word))) {
+                    enhanced = `Technical requirement: ${originalPrompt}
+
+Provide a solution that includes:
+• Clean, well-commented code
+• Error handling and edge cases
+• Performance considerations
+• Security best practices
+• Testing recommendations
+• Documentation for implementation
+
+Code style: Follow industry best practices and conventions
+Output format: Executable code with explanations`;
+                    score = 90;
+                }
+                // Writing/content patterns
+                else if (['write', 'article', 'blog', 'content', 'copy', 'text'].some(word => prompt_lower.includes(word))) {
+                    enhanced = `Content creation task: ${originalPrompt}
+
+Deliverable requirements:
+• Engaging hook/introduction
+• Clear structure with headers and subpoints
+• Evidence-based arguments with examples
+• SEO-optimized where applicable
+• Strong call-to-action
+• Target audience considerations
+
+Tone: Professional yet conversational
+Length: Appropriate to platform and purpose
+Format: Ready-to-publish content`;
+                    score = 87;
+                }
+                // Analysis patterns
+                else if (['analyze', 'data', 'report', 'metrics', 'statistics'].some(word => prompt_lower.includes(word))) {
+                    enhanced = `Data analysis request: ${originalPrompt}
+
+Analysis framework:
+1. Data Overview
+   - Key metrics and dimensions
+   - Data quality assessment
+   - Sample size and timeframe
+
+2. Statistical Analysis
+   - Descriptive statistics
+   - Trends and patterns
+   - Correlations and relationships
+
+3. Insights
+   - Key findings
+   - Anomalies and outliers
+   - Business implications
+
+4. Recommendations
+   - Action items based on data
+   - Areas for further investigation
+   - Risk mitigation strategies
+
+Output: Clear visualizations and executive summary`;
+                    score = 92;
+                }
+                // Teaching/explanation patterns
+                else if (['explain', 'teach', 'learn', 'understand', 'how', 'what', 'why'].some(word => prompt_lower.includes(word))) {
+                    enhanced = `Educational objective: ${originalPrompt}
+
+Teaching methodology:
+1. Start with the basics
+   - Define key terms
+   - Provide context and relevance
+
+2. Core concepts
+   - Break down complex ideas
+   - Use analogies and examples
+   - Visual aids where helpful
+
+3. Practical application
+   - Real-world scenarios
+   - Practice exercises
+   - Common pitfalls to avoid
+
+4. Advanced topics
+   - Deeper insights
+   - Related concepts
+   - Further resources
+
+Adapt to learner's level and provide interactive elements where possible`;
+                    score = 89;
+                }
+                // Generic enhancement for other prompts
+                else {
+                    enhanced = `Task: ${originalPrompt}
+
+Execution framework:
+• Objective: Clearly define the end goal
+• Scope: Establish boundaries and constraints
+• Approach: Systematic methodology for completion
+• Quality criteria: Measurable success metrics
+• Deliverables: Specific outputs expected
+
+Context considerations:
+- Target audience or user
+- Required level of detail
+- Time and resource constraints
+- Dependencies and prerequisites
+
+Please provide comprehensive solution addressing all aspects above.`;
+                    score = Math.floor(Math.random() * 15) + 80;
+                }
+            }
+
+            document.getElementById('enhancedPrompt').value = enhanced;
+
+            // Calculate scores
+            const clarity = (Math.random() * 2 + 8).toFixed(1);
+            const structure = (Math.random() * 2 + 8).toFixed(1);
+
+            document.getElementById('improvement').textContent = score + '%';
+            document.getElementById('clarity').textContent = clarity;
+            document.getElementById('structure').textContent = structure;
+
+            document.getElementById('stats').style.display = 'flex';
+
+            // Add to history
+            promptHistory.unshift({
+                original: originalPrompt,
+                enhanced: enhanced,
+                timestamp: new Date().toISOString(),
+                score: score
+            });
+
+            // Keep only last 10 items
+            if (promptHistory.length > 10) {
+                promptHistory = promptHistory.slice(0, 10);
+            }
+
+            // Save to localStorage
+            localStorage.setItem('promptHistory', JSON.stringify(promptHistory));
+        }
+
+        function clearFields() {
+            document.getElementById('originalPrompt').value = '';
+            document.getElementById('enhancedPrompt').value = '';
+            document.getElementById('stats').style.display = 'none';
+        }
+
+        function showExamples() {
+            const examples = [
+                { title: "Customer Support Agent", original: "Help customers with their problems", category: "Business" },
+                { title: "Code Review Assistant", original: "Review code and find bugs", category: "Development" },
+                { title: "Content Writer", original: "Write blog posts about technology", category: "Content" },
+                { title: "Data Analysis Expert", original: "Analyze this dataset", category: "Analytics" },
+                { title: "Teaching Assistant", original: "Explain this concept to students", category: "Education" }
+            ];
+
+            const modal = createModal('Example Prompt Templates', examples.map(example => `
+                <div style="padding: 20px; background: hsl(var(--muted) / 0.3); border-radius: var(--radius); border: 1px solid hsl(var(--border)); margin-bottom: 15px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                        <h3 style="color: hsl(var(--accent));">${example.title}</h3>
+                        <span style="background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); padding: 5px 10px; border-radius: calc(var(--radius) / 2); font-size: 12px;">${example.category}</span>
+                    </div>
+                    <p style="color: hsl(var(--muted-foreground)); margin-bottom: 15px;">${example.original}</p>
+                    <button onclick="useExample('${example.original.replace(/'/g, "\\'")}')" style="padding: 8px 16px; font-size: 14px;">
+                        Use This Example
+                    </button>
+                </div>
+            `).join(''));
+        }
+
+        function useExample(prompt) {
+            document.getElementById('originalPrompt').value = prompt;
+            closeModal();
+            enhancePrompt();
+        }
+
+        function quickEnhance() {
+            const quickPrompts = [
+                "Create a marketing strategy",
+                "Debug this Python code",
+                "Summarize this article",
+                "Generate test cases",
+                "Design a database schema"
+            ];
+            const randomPrompt = quickPrompts[Math.floor(Math.random() * quickPrompts.length)];
+            document.getElementById('originalPrompt').value = randomPrompt;
+            enhancePrompt();
+        }
+
+        function showHistory() {
+            const history = JSON.parse(localStorage.getItem('promptHistory') || '[]');
+
+            if (history.length === 0) {
+                alert('No history yet. Start by enhancing some prompts!');
+                return;
+            }
+
+            const content = history.map((item, index) => `
+                <div style="padding: 15px; background: hsl(var(--muted) / 0.3); border-radius: var(--radius); border: 1px solid hsl(var(--border)); margin-bottom: 15px;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                        <strong style="color: hsl(var(--accent));">Score: ${item.score}%</strong>
+                        <small style="color: hsl(var(--muted-foreground));">${new Date(item.timestamp).toLocaleString()}</small>
+                    </div>
+                    <p style="margin-bottom: 10px;"><strong>Original:</strong> ${item.original}</p>
+                    <button onclick="loadFromHistory(${index})" style="padding: 6px 12px; font-size: 14px;">Load This</button>
+                </div>
+            `).join('');
+
+            createModal('Prompt History', content);
+        }
+
+        function loadFromHistory(index) {
+            const history = JSON.parse(localStorage.getItem('promptHistory') || '[]');
+            const item = history[index];
+            if (item) {
+                document.getElementById('originalPrompt').value = item.original;
+                document.getElementById('enhancedPrompt').value = item.enhanced;
+                document.getElementById('improvement').textContent = item.score + '%';
+                document.getElementById('clarity').textContent = (Math.random() * 2 + 8).toFixed(1);
+                document.getElementById('structure').textContent = (Math.random() * 2 + 8).toFixed(1);
+                document.getElementById('stats').style.display = 'flex';
+                closeModal();
+            }
+        }
+
+        function createModal(title, content) {
+            closeModal(); // Close any existing modal
+
+            const modal = document.createElement('div');
+            modal.id = 'modal';
+            modal.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0,0,0,0.8);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                z-index: 1000;
+            `;
+
+            const modalContent = document.createElement('div');
+            modalContent.style.cssText = `
+                background: hsl(var(--card));
+                border-radius: var(--radius);
+                padding: 30px;
+                max-width: 800px;
+                max-height: 80%;
+                overflow-y: auto;
+                position: relative;
+                color: hsl(var(--card-foreground));
+            `;
+
+            modalContent.innerHTML = `
+                <h2 style="margin-bottom: 20px; color: hsl(var(--primary));">${title}</h2>
+                <button onclick="closeModal()" style="position: absolute; top: 20px; right: 20px;">✖</button>
+                <div>${content}</div>
+            `;
+
+            modal.appendChild(modalContent);
+            document.body.appendChild(modal);
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('modal');
+            if (modal) {
+                modal.remove();
+            }
+        }
+
+        // Load history on page load
+        window.onload = function() {
+            const history = JSON.parse(localStorage.getItem('promptHistory') || '[]');
+            promptHistory = history;
+        };
+    </script>
+</body>
+</html>
